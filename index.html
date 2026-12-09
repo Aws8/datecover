@@ -666,9 +666,9 @@ function clampPan(){
   const lw = (sw - dispW)/2, lt = (sh - dispH)/2;
   const vw = dispW*zoomS, vh = dispH*zoomS;
   if(vw >= sw) zoomX = clamp(zoomX, sw - vw - lw, -lw);
-  else zoomX = clamp(zoomX, -lw - (sw-vw)/2, -lw + (sw-vw)/2);
+  else zoomX = clamp(zoomX, -lw, sw - vw - lw);
   if(vh >= sh) zoomY = clamp(zoomY, sh - vh - lt, -lt);
-  else zoomY = clamp(zoomY, -lt - (sh-vh)/2, -lt + (sh-vh)/2);
+  else zoomY = clamp(zoomY, -lt, sh - vh - lt);
 }
 function zoomTo(ns, cx, cy){
   const sw = stage.clientWidth, sh = stage.clientHeight;
